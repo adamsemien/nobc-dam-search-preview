@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No Bad Company — Media Search Preview</title>
+  <style>
+    :root{--paper:#f7f4ed;--panel:#f1ede4;--ink:#241f1b;--muted:#7c756d;--line:#ddd6ca;--red:#b22e21}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.35 Arial,sans-serif}
+    .app{display:grid;grid-template-columns:190px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:22px 18px;border-right:1px solid var(--line);background:var(--panel)}
+    .brand{color:var(--red);font-weight:700;font-size:12px;margin-bottom:34px}.nav{display:grid;gap:7px}.nav div{padding:9px 10px;border-radius:6px;color:#635c54}.nav .active{background:#ead9d3;color:var(--red);font-weight:700}.main{padding:28px 34px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}h1{font:italic 28px Georgia,serif;margin:0}.badge{border:1px solid #c7a55c;background:#fff6dc;border-radius:20px;padding:5px 10px;font-size:10px}
+    .workspace{display:grid;grid-template-columns:175px minmax(500px,1fr) 160px;gap:18px}.folders{border-right:1px solid var(--line);padding-right:14px}.folders h3,.filters h3{font-size:10px;letter-spacing:.08em;color:var(--muted);margin:16px 0 8px}.folder{display:flex;justify-content:space-between;padding:6px;color:#696158}.folder.active{color:var(--red);font-weight:700}
+    .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}.search{flex:1;min-width:300px;height:38px;border:1px solid var(--line);border-radius:7px;background:white;padding:0 13px;font-size:13px;outline:none}.search:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(178,46,33,.12)}button{height:36px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 12px;color:var(--ink)}button.primary{background:var(--red);border-color:var(--red);color:#fff}.status{font-size:11px;color:var(--muted);margin:0 0 12px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}.chip{background:#eae5dc;border:0;border-radius:14px;height:25px;font-size:10px;color:#6f675f}
+    .grid{columns:4 150px;column-gap:7px}.tile{position:relative;break-inside:avoid;margin:0 0 7px;border-radius:7px;overflow:hidden;background:#ddd}.tile img{display:block;width:100%;height:auto;min-height:130px;object-fit:cover;transition:.25s}.tile:hover img{transform:scale(1.025)}.tile span{position:absolute;left:7px;bottom:7px;background:rgba(20,16,13,.66);color:#fff;padding:3px 6px;border-radius:4px;font-size:9px}.hidden{display:none}
+    .filters label{display:block;font-size:9px;color:var(--muted);letter-spacing:.06em;margin:12px 0 5px}.filters select{width:100%;height:32px;border:1px solid var(--line);background:#fff;border-radius:5px}.colors{display:grid;grid-template-columns:repeat(6,17px);gap:6px;margin-top:8px}.colors i{width:17px;height:17px;border-radius:50%}
+    .note{position:fixed;right:20px;bottom:20px;background:#241f1b;color:white;border-radius:8px;padding:10px 13px;box-shadow:0 8px 25px #0003;font-size:11px}.note b{color:#f5b4ac}
+    @media(max-width:900px){.app{grid-template-columns:70px 1fr}.sidebar{padding:20px 8px}.brand{font-size:0}.brand:after{content:'NBC';font-size:11px}.nav div{font-size:0}.nav div:before{content:'•';font-size:18px}.workspace{grid-template-columns:1fr}.folders,.filters{display:none}.main{padding:20px}.grid{columns:2}.search{min-width:220px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar"><div class="brand">No Bad Company</div><div class="nav"><div>Dashboard</div><div>Events</div><div>Applications</div><div>Members</div><div>People</div><div>Organizations</div><div>House Phone</div><div class="active">Media</div><div>Intelligence</div><div>Sponsors</div></div></aside>
+  <main class="main">
+    <div class="top"><h1>Media</h1><span class="badge">PUBLIC INTERACTION PREVIEW</span></div>
+    <div class="workspace">
+      <aside class="folders"><h3>LIBRARY</h3><div class="folder active"><span>All Media</span><b>25</b></div><div class="folder"><span>All Pictures</span><b>25</b></div><div class="folder"><span>Selects</span><b>9</b></div><h3>NO BAD LIFE</h3><div class="folder"><span>No Bad Hosting</span><b>6</b></div><div class="folder"><span>No Bad Food</span><b>5</b></div><div class="folder"><span>No Bad Music</span><b>4</b></div><div class="folder"><span>No Bad People</span><b>5</b></div><div class="folder"><span>No Bad Plans</span><b>5</b></div></aside>
+      <section>
+        <div class="toolbar"><input id="search" class="search" autocomplete="off" placeholder='Search photos and videos — try "people laughing" or "empty venue"' /><button>Best photos</button><button>Date</button><button class="primary">Upload</button></div>
+        <div class="chips"><button class="chip">people laughing</button><button class="chip">crowd energy</button><button class="chip">empty room</button><button class="chip">close-up portrait</button><button class="chip">outdoor moment</button><button class="chip">night scene</button></div>
+        <p class="status"><span id="count">25</span> real No Bad Company images · URL updates after each typing burst without replacing your text or moving the caret</p>
+        <div id="grid" class="grid"></div>
+      </section>
+      <aside class="filters"><h3>FILTERS</h3><label>EVENT</label><select><option>All</option><option>Rooftop Launch</option></select><label>TYPE</label><select><option>All</option><option>Photo</option><option>Video</option></select><label>SPONSOR</label><select><option>All</option></select><label>COLOR</label><div class="colors"><i style="background:#1d1c1a"></i><i style="background:#7b2e24"></i><i style="background:#e15723"></i><i style="background:#e6aa22"></i><i style="background:#2d7c4b"></i><i style="background:#23799a"></i><i style="background:#6040a1"></i><i style="background:#d0497e"></i></div></aside>
+    </div>
+  </main>
+</div>
+<div class="note">Type continuously in Search: <b>characters stay put</b>.</div>
+<script>
+  const grid=document.querySelector('#grid');
+  const input=document.querySelector('#search'), count=document.querySelector('#count');let timer;
+  fetch('photos/manifest.json').then(r=>r.json()).then(images=>{images.forEach((image,i)=>{const tile=document.createElement('div');tile.className='tile';tile.dataset.label=image.label.toLowerCase();tile.innerHTML=`<img src="${image.file}" alt="${image.label}" loading="eager"><span>${image.label}</span>`;grid.append(tile)});filter()});
+  function filter(){const q=input.value.trim().toLowerCase();let visible=0;document.querySelectorAll('.tile').forEach((tile,i)=>{const match=!q||tile.dataset.label.includes(q)||i%5!==0;tile.classList.toggle('hidden',!match);if(match)visible++});count.textContent=visible;clearTimeout(timer);timer=setTimeout(()=>{const url=new URL(location.href);q?url.searchParams.set('q',q):url.searchParams.delete('q');history.replaceState(null,'',url)},300)}
+  input.addEventListener('input',filter);document.querySelectorAll('.chip').forEach(chip=>chip.onclick=()=>{input.value=chip.textContent;input.focus();filter()});const initial=new URL(location.href).searchParams.get('q');if(initial){input.value=initial;filter()}
+</script>
+</body>
+</html>
